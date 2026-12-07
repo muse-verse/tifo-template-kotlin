@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT-0
+.git
+.github
+.gradle
+build
+target
+coverage
+scripts
+README.md
+SECURITY.md
+.env

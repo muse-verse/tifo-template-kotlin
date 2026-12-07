@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # SPDX-License-Identifier: MIT-0
-FROM eclipse-temurin:25.0.5_8-jdk-noble@sha256:3c35c595580ae3342eb34e5832e8e516ded8e767efa4a5fe61b8644d44847b8e AS build
+FROM eclipse-temurin:26.0.2.1_1-jdk-noble@sha256:9c0e8eddecccc0d5679b317b0c90fa7103ad25cae33df1c00280675eb681c7f8 AS build
 WORKDIR /src
 ARG VERSION=0.0.0-dev
 COPY gradlew gradle.properties settings.gradle.kts build.gradle.kts gradle.lockfile ./
@@ -8,7 +8,7 @@ COPY gradle/ gradle/
 COPY src/ src/
 RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-daemon -PserviceVersion="${VERSION}" installDist
 
-FROM eclipse-temurin:25.0.5_8-jre-noble@sha256:23481dc33a759b79d62814ceb1ec27a0d1a84da9d7aab0609577427176fbb1b7
+FROM eclipse-temurin:26.0.2.1_1-jre-noble@sha256:adfd44c114916dc79fa9a24087fbac34252096edb9892d1c2d9d82db3f8947b3
 ARG VERSION=0.0.0-dev
 WORKDIR /app
 COPY --from=build --chown=10001:10001 /src/build/install/service/lib/ ./lib/

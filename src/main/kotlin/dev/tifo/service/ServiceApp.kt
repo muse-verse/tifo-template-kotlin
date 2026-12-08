@@ -197,6 +197,11 @@ fun Application.configureService(
                 }
             }
             onCallRespond { call ->
+                // Close keep-alive connections during a drain, so the server
+                // stops when the last request ends instead of at the grace limit.
+                if (readiness.isDraining()) {
+                    call.response.header(HttpHeaders.Connection, "close")
+                }
                 val startNanos = call.attributes.getOrNull(requestStartKey) ?: return@onCallRespond
                 val requestId = call.attributes.getOrNull(requestIdKey) ?: "unknown"
                 val route = call.attributes.getOrNull(matchedRouteKey) ?: "unmatched"

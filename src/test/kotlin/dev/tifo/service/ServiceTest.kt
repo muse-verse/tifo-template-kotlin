@@ -308,7 +308,10 @@ class ServiceTest {
                 val response = inFlight.get(5, TimeUnit.SECONDS)
                 assertEquals(200, response.statusCode())
                 assertEquals("finished", response.body())
-                stopThread.join(5_000)
+                assertEquals("close", response.headers().firstValue("connection").orElse(""))
+                // The drain must end when the last request ends, not when the
+                // 5s grace period runs out on an idle keep-alive connection.
+                stopThread.join(2_000)
                 assertFalse(stopThread.isAlive)
             } finally {
                 release.complete(Unit)

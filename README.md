@@ -7,7 +7,7 @@ A small Ktor CIO HTTP service on Kotlin 2.5 and JDK 25 LTS with Gradle dependenc
 ## Start a service
 
 ```sh
-tifo init --owner YOUR_ORG --name orders-api --template kotlin --dir ./orders-api
+tifo app init --owner YOUR_ORG --name orders-api --template kotlin --dir ./orders-api
 cd orders-api
 make setup
 make run
